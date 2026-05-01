@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prism Business Solutions — AI Receptionist</title>
+<meta name="description" content="Never miss another call. Prism's AI receptionist answers your phones 24/7, books appointments, and handles callers like a real receptionist. Just one Benjamin — $100/mo with a 14-day free trial.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080808; --bg2: #0d0d0d; --surface: #111111; --surface2: #161616;
+    --border: rgba(255,255,255,0.06); --border-bright: rgba(255,255,255,0.12);
+    --text: #f0f0f0; --text-muted: #666; --text-dim: #999;
+    --accent: #7B6EF6; --accent2: #5EEAD4;
+  }
+  #prism-wrap, #prism-wrap *, #prism-wrap *::before, #prism-wrap *::after { box-sizing: border-box; }
+  #prism-wrap { background: #080808 !important; color: #f0f0f0 !important; }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; background: #080808 !important; }
+  body {
+    background: #080808 !important; color: var(--text) !important;
+    font-family: 'DM Sans', sans-serif; font-size: 16px; line-height: 1.6; overflow-x: hidden;
+  }
+  html, body, #page-wrap, .page-wrap, #content, .content-wrap,
+  div[class*="section"], div[class*="container"], div[class*="wrapper"] { background: #080808 !important; }
+
+  body::before {
+    content: ''; position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 1000; opacity: 0.4;
+  }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 20px 48px; display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid transparent; transition: border-color 0.3s, background 0.3s; background: transparent;
+  }
+  nav.scrolled { background: rgba(8,8,8,0.95) !important; backdrop-filter: blur(20px); border-color: rgba(255,255,255,0.06); }
+  .logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 18px; letter-spacing: -0.02em; color: var(--text); text-decoration: none; display: flex; align-items: center; gap: 10px; }
+  .logo-icon { width: 28px; height: 28px; background: linear-gradient(135deg, var(--accent), var(--accent2)); border-radius: 6px; display: flex; align-items: center; justify-content: center; }
+  .logo-icon svg { width: 16px; height: 16px; }
+  .nav-cta {
+    background: var(--accent); color: #fff; border: none; padding: 10px 22px; border-radius: 8px;
+    font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500; cursor: pointer;
+    transition: background 0.2s, transform 0.2s, box-shadow 0.2s; text-decoration: none;
+  }
+  .nav-cta:hover { background: #6B5EE6; transform: translateY(-1px); box-shadow: 0 8px 24px rgba(123,110,246,0.3); }
+  .nav-cta:disabled { opacity: 0.7; cursor: wait; }
+
+  .hero {
+    min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 120px 24px 80px; position: relative; overflow: hidden; background: #080808 !important;
+  }
+  .hero-bg { position: absolute; inset: 0; z-index: 0; }
+  .hero-bg .orb1 {
+    position: absolute; width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(123,110,246,0.12) 0%, transparent 70%);
+    top: -100px; left: 50%; transform: translateX(-50%); animation: pulse 6s ease-in-out infinite;
+  }
+  .hero-bg .orb2 {
+    position: absolute; width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(94,234,212,0.07) 0%, transparent 70%);
+    bottom: 0; right: 10%; animation: pulse 8s ease-in-out infinite reverse;
+  }
+  .hero-bg .grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 60px 60px; mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+  }
+  @keyframes pulse { 0%, 100% { transform: translateX(-50%) scale(1); opacity: 1; } 50% { transform: translateX(-50%) scale(1.1); opacity: 0.7; } }
+
+  .hero-content { position: relative; z-index: 1; max-width: 780px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(123,110,246,0.1); border: 1px solid rgba(123,110,246,0.2);
+    padding: 6px 14px; border-radius: 100px; font-size: 12px; font-weight: 500;
+    color: var(--accent); letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 32px;
+    opacity: 0; animation: fadeUp 0.8s 0.2s forwards;
+  }
+  .hero-badge .dot { width: 6px; height: 6px; background: var(--accent2); border-radius: 50%; animation: blink 2s infinite; }
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+  h1 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(42px, 7vw, 80px); line-height: 1.05; letter-spacing: -0.03em; margin-bottom: 24px; opacity: 0; animation: fadeUp 0.8s 0.4s forwards; }
+  h1 .line2 { background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+  .hero-pain {
+    font-family: 'Syne', sans-serif; font-weight: 600;
+    font-size: clamp(20px, 2.4vw, 26px); line-height: 1.35;
+    color: var(--text); letter-spacing: -0.01em;
+    max-width: 640px; margin: 0 auto 18px;
+    opacity: 0; animation: fadeUp 0.8s 0.55s forwards;
+  }
+  .hero-pain em {
+    font-style: normal; font-weight: 700;
+    background: linear-gradient(135deg, var(--accent2) 0%, var(--accent) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .hero-sub { font-size: 17px; color: var(--text-dim); max-width: 560px; margin: 0 auto 48px; line-height: 1.65; font-weight: 300; opacity: 0; animation: fadeUp 0.8s 0.7s forwards; }
+  .hero-sub strong { color: var(--text); font-weight: 600; }
+  .hero-cta-group { display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap; opacity: 0; animation: fadeUp 0.8s 0.8s forwards; }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--accent); color: #fff; padding: 16px 32px; border-radius: 12px;
+    font-family: 'DM Sans', sans-serif; font-size: 16px; font-weight: 500; text-decoration: none;
+    cursor: pointer; transition: all 0.25s; box-shadow: 0 0 0 0 rgba(123,110,246,0.4);
+    position: relative; overflow: hidden; border: none;
+  }
+  .btn-primary::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent); opacity: 0; transition: opacity 0.2s; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(123,110,246,0.35); }
+  .btn-primary:hover::before { opacity: 1; }
+  .btn-primary:disabled { opacity: 0.7; cursor: wait; }
+  .btn-primary svg { width: 18px; height: 18px; transition: transform 0.2s; }
+  .btn-primary:hover svg { transform: translateX(3px); }
+
+  .btn-secondary { display: inline-flex; align-items: center; gap: 8px; color: var(--text-dim); font-size: 15px; text-decoration: none; cursor: pointer; transition: color 0.2s; }
+  .btn-secondary:hover { color: var(--text); }
+
+  /* --- Live call overlay --- */
+  .vapi-call-panel {
+    position: fixed; bottom: 24px; right: 24px; z-index: 200;
+    background: #111111; border: 1px solid rgba(94,234,212,0.3); border-radius: 18px;
+    padding: 20px 22px; min-width: 280px; box-shadow: 0 32px 80px rgba(0,0,0,0.6);
+    display: none; opacity: 0; transform: translateY(12px);
+    transition: opacity 0.3s, transform 0.3s;
+  }
+  .vapi-call-panel.is-open { display: block; opacity: 1; transform: translateY(0); }
+  .vapi-call-status { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .vapi-call-status .vapi-dot { width: 10px; height: 10px; background: #22c55e; border-radius: 50%; box-shadow: 0 0 10px rgba(34,197,94,0.7); animation: blink 1.5s infinite; }
+  .vapi-call-status-text { font-size: 12px; font-weight: 600; color: #22c55e; letter-spacing: 0.06em; text-transform: uppercase; }
+  .vapi-call-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 17px; color: var(--text); margin-bottom: 4px; }
+  .vapi-call-sub { font-size: 12px; color: var(--text-muted); margin-bottom: 14px; }
+  .vapi-wave { display: flex; align-items: center; gap: 3px; height: 28px; margin-bottom: 16px; }
+  .vapi-wave-bar { width: 3px; background: var(--accent2); border-radius: 2px; transition: height 0.1s linear, opacity 0.2s; height: 6px; opacity: 0.5; }
+  .vapi-actions { display: flex; gap: 8px; }
+  .vapi-btn { flex: 1; padding: 10px 12px; border-radius: 10px; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; cursor: pointer; border: 1px solid var(--border-bright); background: #161616; color: var(--text); transition: all 0.2s; }
+  .vapi-btn:hover { background: #1c1c1c; }
+  .vapi-btn.vapi-end { background: rgba(255,77,77,0.12); border-color: rgba(255,77,77,0.4); color: #ff9999; }
+  .vapi-btn.vapi-end:hover { background: rgba(255,77,77,0.2); }
+  .vapi-btn.vapi-mute.is-muted { background: rgba(255,180,80,0.1); border-color: rgba(255,180,80,0.4); color: #ffc06b; }
+  @media (max-width: 520px) { .vapi-call-panel { left: 16px; right: 16px; bottom: 16px; min-width: 0; } }
+
+  .hero-price-note { margin-top: 20px; font-size: 13px; color: var(--text-muted); opacity: 0; animation: fadeUp 0.8s 1s forwards; }
+  .hero-price-note span { color: var(--accent2); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+  .hero-visual { position: relative; z-index: 1; margin-top: 72px; opacity: 0; animation: fadeUp 1s 1.1s forwards; }
+  .phone-container { display: inline-flex; align-items: center; gap: 24px; position: relative; }
+  .phone-card { background: #111111 !important; border: 1px solid rgba(255,255,255,0.12); border-radius: 20px; padding: 24px; width: 280px; position: relative; box-shadow: 0 32px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.04); }
+  .phone-card::before { content: ''; position: absolute; top: -1px; left: 20px; right: 20px; height: 1px; background: linear-gradient(90deg, transparent, var(--accent), transparent); }
+  .call-status { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; }
+  .call-dot { width: 8px; height: 8px; background: #22c55e; border-radius: 50%; animation: blink 1.5s infinite; box-shadow: 0 0 8px rgba(34,197,94,0.6); }
+  .call-status-text { font-size: 12px; color: #22c55e; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; }
+  .call-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 20px; margin-bottom: 4px; }
+  .call-number { font-size: 13px; color: var(--text-muted); margin-bottom: 20px; }
+  .call-wave { display: flex; align-items: center; gap: 3px; height: 32px; margin-bottom: 20px; }
+  .wave-bar { width: 3px; background: var(--accent); border-radius: 2px; animation: wave 1.2s ease-in-out infinite; }
+  .wave-bar:nth-child(1) { height: 8px; animation-delay: 0s; } .wave-bar:nth-child(2) { height: 20px; animation-delay: 0.1s; }
+  .wave-bar:nth-child(3) { height: 28px; animation-delay: 0.2s; } .wave-bar:nth-child(4) { height: 16px; animation-delay: 0.3s; }
+  .wave-bar:nth-child(5) { height: 24px; animation-delay: 0.4s; } .wave-bar:nth-child(6) { height: 12px; animation-delay: 0.5s; }
+  .wave-bar:nth-child(7) { height: 20px; animation-delay: 0.6s; } .wave-bar:nth-child(8) { height: 8px; animation-delay: 0.7s; }
+  @keyframes wave { 0%, 100% { transform: scaleY(1); opacity: 0.6; } 50% { transform: scaleY(1.6); opacity: 1; } }
+  .call-transcript { font-size: 12px; color: var(--text-dim); line-height: 1.6; font-style: italic; }
+  .call-transcript strong { color: var(--accent2); font-style: normal; font-weight: 500; }
+
+  .stat-cards { display: flex; flex-direction: column; gap: 12px; }
+  .stat-card { background: #111111 !important; border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 16px 20px; min-width: 160px; box-shadow: 0 8px 24px rgba(0,0,0,0.3); animation: float 4s ease-in-out infinite; }
+  .stat-card:nth-child(2) { animation-delay: 1s; } .stat-card:nth-child(3) { animation-delay: 2s; }
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+  .stat-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+  .stat-value { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 22px; }
+  .stat-value.green { color: #22c55e; } .stat-value.purple { color: var(--accent); } .stat-value.teal { color: var(--accent2); }
+
+  section { padding: 100px 24px; position: relative; background: #080808; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .section-label { font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
+  .section-title { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(28px, 4vw, 44px); line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 16px; }
+  .section-sub { font-size: 17px; color: var(--text-dim); max-width: 520px; line-height: 1.7; font-weight: 300; }
+
+  /* --- Demo gallery --- */
+  .demos { background: #080808 !important; padding-top: 80px; }
+  .demos .container { text-align: center; }
+  .demos .section-title { margin: 0 auto 16px; }
+  .demos .demos-sub { font-size: 17px; color: var(--text-dim); max-width: 620px; margin: 0 auto; line-height: 1.7; font-weight: 300; }
+  .demos .demos-sub a { color: var(--accent2); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .demo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 28px; margin-top: 64px; max-width: 920px; margin-left: auto; margin-right: auto; }
+  .demo-card { background: #111111 !important; border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; overflow: hidden; transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s; cursor: pointer; }
+  .demo-card:hover { transform: translateY(-4px); border-color: rgba(123,110,246,0.35); box-shadow: 0 24px 60px rgba(0,0,0,0.45), 0 0 0 1px rgba(123,110,246,0.2); }
+  .demo-media { position: relative; width: 100%; aspect-ratio: 16/9; background: #000; overflow: hidden; }
+  .demo-media video { width: 100%; height: 100%; object-fit: cover; display: block; background: #000; }
+  .demo-play-overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: linear-gradient(180deg, rgba(8,8,8,0.0) 40%, rgba(8,8,8,0.55) 100%); transition: opacity 0.25s; pointer-events: none; }
+  .demo-card.is-playing .demo-play-overlay { opacity: 0; }
+  .demo-play-btn { width: 72px; height: 72px; border-radius: 50%; background: rgba(255,255,255,0.92); display: flex; align-items: center; justify-content: center; box-shadow: 0 16px 40px rgba(0,0,0,0.45); transition: transform 0.2s, background 0.2s; }
+  .demo-card:hover .demo-play-btn { transform: scale(1.06); background: #fff; }
+  .demo-play-btn svg { width: 26px; height: 26px; fill: #080808; margin-left: 4px; }
+  .demo-meta { padding: 22px 24px 24px; text-align: left; }
+  .demo-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: -0.01em; color: var(--accent); margin-bottom: 6px; }
+  .demo-sub { font-size: 13px; color: var(--text-dim); }
+
+  .how-it-works { background: #0d0d0d !important; }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2px; margin-top: 64px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.06); border-radius: 20px; overflow: hidden; }
+  .step { background: #0d0d0d !important; padding: 40px 32px; position: relative; transition: background 0.3s; }
+  .step:hover { background: #111111 !important; }
+  .step-num { font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: var(--text-muted); margin-bottom: 20px; text-transform: uppercase; }
+  .step-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; font-size: 20px; }
+  .step-icon.purple { background: rgba(123,110,246,0.12); border: 1px solid rgba(123,110,246,0.2); }
+  .step-icon.teal { background: rgba(94,234,212,0.1); border: 1px solid rgba(94,234,212,0.15); }
+  .step-icon.green { background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.15); }
+  .step-icon.orange { background: rgba(251,146,60,0.1); border: 1px solid rgba(251,146,60,0.15); }
+  .step h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 17px; margin-bottom: 10px; letter-spacing: -0.01em; }
+  .step p { font-size: 14px; color: var(--text-dim); line-height: 1.6; }
+
+  .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1px; margin-top: 64px; background: var(--border); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; }
+  .feature-card { background: #080808 !important; padding: 40px 36px; transition: background 0.3s; position: relative; overflow: hidden; }
+  .feature-card:hover { background: #111111 !important; }
+  .feature-icon { font-size: 28px; margin-bottom: 20px; display: block; }
+  .feature-card h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 18px; margin-bottom: 10px; letter-spacing: -0.01em; }
+  .feature-card p { font-size: 14px; color: var(--text-dim); line-height: 1.65; }
+
+  .pricing { background: #0d0d0d !important; }
+  .pricing-card-wrap { display: flex; justify-content: center; margin-top: 64px; }
+  .pricing-card { background: #161616 !important; border: 1px solid rgba(255,255,255,0.12); border-radius: 24px; padding: 48px; max-width: 480px; width: 100%; position: relative; overflow: hidden; box-shadow: 0 40px 100px rgba(0,0,0,0.5); }
+  .benjamin-fall { position: absolute; top: -120px; right: 32px; width: 140px; opacity: 0; pointer-events: none; z-index: 0; animation: benjaminDrop 6s ease-in-out infinite; transform-origin: center; }
+  .benjamin-fall svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 8px 20px rgba(94,234,212,0.15)); }
+  @keyframes benjaminDrop {
+    0%   { transform: translateY(-40px) rotate(-8deg); opacity: 0; }
+    15%  { opacity: 0.18; }
+    50%  { transform: translateY(180px) rotate(12deg); opacity: 0.22; }
+    85%  { opacity: 0.10; }
+    100% { transform: translateY(420px) rotate(-6deg); opacity: 0; }
+  }
+  .pricing-card > *:not(.benjamin-fall) { position: relative; z-index: 1; }
+  @media (prefers-reduced-motion: reduce) { .benjamin-fall { animation: none; opacity: 0.12; transform: translateY(120px) rotate(8deg); } }
+  .pricing-card::before { content: ''; position: absolute; top: -1px; left: 40px; right: 40px; height: 2px; background: linear-gradient(90deg, transparent, var(--accent), var(--accent2), transparent); }
+  .pricing-card::after { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(ellipse at top, rgba(123,110,246,0.05) 0%, transparent 60%); pointer-events: none; }
+  .pricing-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(94,234,212,0.1); border: 1px solid rgba(94,234,212,0.2); color: var(--accent2); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 5px 12px; border-radius: 100px; margin-bottom: 24px; }
+  .pricing-name { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 28px; margin-bottom: 8px; letter-spacing: -0.02em; }
+  .pricing-desc { font-size: 15px; color: var(--text-dim); margin-bottom: 32px; line-height: 1.6; }
+  .pricing-price { display: flex; align-items: baseline; gap: 4px; margin-bottom: 8px; }
+  .price-amount { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 56px; letter-spacing: -0.03em; background: linear-gradient(135deg, var(--text), var(--text-dim)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .price-period { font-size: 16px; color: var(--text-muted); }
+  .price-trial { font-size: 13px; color: var(--accent2); margin-bottom: 36px; }
+  .pricing-divider { height: 1px; background: var(--border); margin-bottom: 32px; }
+  .pricing-features { list-style: none; margin-bottom: 40px; display: flex; flex-direction: column; gap: 14px; }
+  .pricing-features li { display: flex; align-items: center; gap: 12px; font-size: 15px; color: var(--text-dim); }
+  .pricing-features li .check { width: 20px; height: 20px; background: rgba(123,110,246,0.15); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--accent); font-size: 11px; }
+  .btn-pricing { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; background: var(--accent); color: #fff; padding: 18px 32px; border-radius: 12px; font-family: 'DM Sans', sans-serif; font-size: 16px; font-weight: 500; text-decoration: none; cursor: pointer; transition: all 0.25s; position: relative; overflow: hidden; border: none; }
+  .btn-pricing:hover { background: #6B5EE6; transform: translateY(-2px); box-shadow: 0 16px 40px rgba(123,110,246,0.35); }
+  .btn-pricing:disabled { opacity: 0.7; cursor: wait; transform: none; }
+  .pricing-note { text-align: center; font-size: 13px; color: var(--text-muted); margin-top: 16px; }
+
+  .faq-list { margin-top: 56px; display: flex; flex-direction: column; gap: 2px; }
+  .faq-item { border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; overflow: hidden; transition: border-color 0.2s; background: #080808 !important; }
+  .faq-item.open { border-color: rgba(255,255,255,0.12); }
+  .faq-question { width: 100%; background: transparent !important; border: none; padding: 24px 28px; display: flex; align-items: center; justify-content: space-between; gap: 16px; cursor: pointer; text-align: left; color: #f0f0f0 !important; font-family: 'DM Sans', sans-serif; font-size: 16px; font-weight: 500; transition: background 0.2s; }
+  .faq-question:hover { background: #111111 !important; }
+  .faq-arrow { width: 24px; height: 24px; border: 1px solid var(--border-bright); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: transform 0.3s, background 0.2s; font-size: 14px; }
+  .faq-item.open .faq-arrow { transform: rotate(45deg); background: var(--accent); border-color: var(--accent); }
+  .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.35s ease; font-size: 15px; color: var(--text-dim); line-height: 1.7; padding: 0 28px; }
+  .faq-item.open .faq-answer { max-height: 220px; padding: 0 28px 24px; }
+
+  .cta-section { text-align: center; padding: 120px 24px; position: relative; overflow: hidden; }
+  .cta-section::before { content: ''; position: absolute; width: 800px; height: 400px; background: radial-gradient(ellipse, rgba(123,110,246,0.08) 0%, transparent 70%); top: 50%; left: 50%; transform: translate(-50%, -50%); }
+  .cta-section .section-title { margin-bottom: 16px; }
+  .cta-section .section-sub { margin: 0 auto 48px; }
+
+  footer { border-top: 1px solid rgba(255,255,255,0.06); padding: 40px 48px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; background: #080808 !important; }
+  .footer-copy { font-size: 13px; color: var(--text-muted); }
+  .footer-links { display: flex; gap: 24px; }
+  .footer-links a { font-size: 13px; color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--text); }
+
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; } .reveal-delay-2 { transition-delay: 0.2s; } .reveal-delay-3 { transition-delay: 0.3s; }
+
+  .trial-error { margin-top: 20px; padding: 12px 16px; background: rgba(255,77,77,0.1); border: 1px solid rgba(255,77,77,0.3); border-radius: 10px; font-size: 13px; color: #ff9999; display: none; }
+  .trial-error.show { display: block; }
+
+  /* ─── Hero Benjamin rain ─── */
+  .benjamin-rain { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+  .benjamin-rain .bill { position: absolute; top: -160px; opacity: 0; will-change: transform, opacity;
+    animation-name: benjaminRain; animation-timing-function: linear; animation-iteration-count: infinite; }
+  .benjamin-rain .bill svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 6px 18px rgba(94,234,212,0.18)); }
+  @keyframes benjaminRain {
+    0%   { transform: translate3d(var(--drift, 0px), -160px, 0) rotate(var(--r0, -10deg)); opacity: 0; }
+    8%   { opacity: var(--peak, 0.22); }
+    88%  { opacity: var(--peak, 0.22); }
+    100% { transform: translate3d(var(--drift-end, 30px), 105vh, 0) rotate(var(--r1, 22deg)); opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .benjamin-rain { display: none; } }
+
+  /* ─── TALK TO PRISM hero centerpiece + equalizer ─── */
+  .prism-talk-hero {
+    margin-top: 64px; display: flex; align-items: center; justify-content: center; gap: 18px;
+    width: 100%; max-width: 920px; position: relative; z-index: 2;
+  }
+  .eq { display: flex; align-items: end; gap: 6px; height: 110px; flex: 1; min-width: 0; padding-bottom: 4px; }
+  .eq-left { justify-content: flex-end; }
+  .eq-right { justify-content: flex-start; }
+  .eq-bar {
+    display: block; width: 8px; min-width: 8px; border-radius: 100px;
+    background: var(--bar-color, var(--accent));
+    animation: eqDance var(--eq-dur, 1.2s) ease-in-out infinite;
+    animation-delay: var(--eq-delay, 0s);
+    transform-origin: bottom center;
+    box-shadow: 0 0 12px var(--bar-color, var(--accent));
+  }
+  @keyframes eqDance {
+    0%, 100% { height: var(--eq-min, 8px); opacity: 0.55; }
+    50%      { height: var(--eq-max, 80px); opacity: 1; }
+  }
+
+  .btn-talk-prism {
+    flex-shrink: 0; position: relative; cursor: pointer; border: none;
+    padding: 26px 52px; min-width: 280px;
+    background: #f5efe4;
+    color: #0d0d0d;
+    border-radius: 100px;
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 20px; letter-spacing: 0.06em;
+    text-transform: uppercase;
+    box-shadow: 0 18px 50px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.6);
+    transition: transform 0.25s cubic-bezier(0.34, 1.4, 0.64, 1), box-shadow 0.25s, background 0.2s;
+    display: inline-flex; align-items: center; gap: 14px;
+    z-index: 3;
+  }
+  .btn-talk-prism::after {
+    content: ''; position: absolute; inset: 0; border-radius: 100px;
+    box-shadow: 0 0 0 0 rgba(94,234,212,0.5);
+    animation: talkPulse 2.4s ease-out infinite;
+    pointer-events: none;
+  }
+  @keyframes talkPulse { 0% { box-shadow: 0 0 0 0 rgba(94,234,212,0.45); } 70% { box-shadow: 0 0 0 24px rgba(94,234,212,0); } 100% { box-shadow: 0 0 0 0 rgba(94,234,212,0); } }
+  .btn-talk-prism:hover { transform: translateY(-2px) scale(1.03); background: #fff; box-shadow: 0 24px 60px rgba(0,0,0,0.6), 0 0 0 2px rgba(94,234,212,0.4), inset 0 1px 0 rgba(255,255,255,0.8); }
+  .btn-talk-prism:active { transform: scale(1.01); }
+  .btn-talk-prism .talk-mic { width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; }
+  .btn-talk-prism .talk-mic svg { width: 100%; height: 100%; fill: #0d0d0d; }
+  .btn-talk-prism.is-active { background: #ef4444; color: #fff; }
+  .btn-talk-prism.is-active::after { animation: none; box-shadow: none; }
+  .btn-talk-prism.is-active .talk-mic svg { fill: #fff; }
+  .btn-talk-prism:disabled { opacity: 0.85; cursor: wait; }
+
+  @media (max-width: 760px) {
+    .prism-talk-hero { gap: 8px; margin-top: 48px; }
+    .eq { height: 70px; gap: 4px; }
+    .eq-bar { width: 5px; min-width: 5px; }
+    .btn-talk-prism { padding: 22px 32px; min-width: 0; font-size: 16px; letter-spacing: 0.05em; }
+  }
+  @media (max-width: 480px) {
+    .eq { display: none; }
+    .btn-talk-prism { padding: 24px 40px; font-size: 18px; }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 16px 20px; }
+    .phone-container { flex-direction: column; }
+    .stat-cards { flex-direction: row; flex-wrap: wrap; }
+    footer { padding: 32px 20px; }
+    .pricing-card { padding: 32px 24px; }
+  }
+</style>
+</head>
+<body style="background:#080808!important;margin:0;padding:0;">
+<div id="prism-wrap" style="background:#080808!important;min-height:100vh;color:#f0f0f0;">
+
+<nav id="navbar">
+  <a href="#" class="logo" style="display:inline-flex;align-items:center;text-decoration:none;">
+    <img src="https://assets.cdn.filesafe.space/DjnB1uAb54S4vL1rW3sh/media/696a6c2c65d73d18c4ff9c16.png" alt="Prism Business Solutions" style="height:96px;width:auto;display:block;">
+  </a>
+  <button type="button" class="nav-cta" data-prism-trial>Start Free Trial</button>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg">
+    <div class="orb1"></div>
+    <div class="orb2"></div>
+    <div class="grid"></div>
+    <div class="benjamin-rain" id="benjaminRain" aria-hidden="true"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge"><span class="dot"></span> AI-Powered Reception</div>
+    <h1>Never Miss<br><span class="line2">Another Call.</span></h1>
+    <p class="hero-pain">You didn't lose the bid. <em>Your voicemail did.</em></p>
+    <p class="hero-sub">Every missed call is a <strong>$20,000 remodel</strong> your competitor just won. Don't let a nap, a job site, or a 2 AM ring decide who pays your bills.</p>
+    <div class="hero-cta-group">
+      <button type="button" class="btn-primary" data-prism-trial>
+        Start Free Trial
+        <svg viewBox="0 0 18 18" fill="none"><path d="M3.75 9H14.25M14.25 9L9.75 4.5M14.25 9L9.75 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <a href="#how-it-works" class="btn-secondary">See how it works ↓</a>
+    </div>
+    <p class="hero-price-note">14-day free trial · just one Benjamin <span>$100/mo</span> after · Cancel anytime</p>
+    <div class="trial-error" id="trialError"></div>
+  </div>
+
+  <div class="prism-talk-hero" id="prismTalkHero">
+    <div class="eq eq-left" aria-hidden="true"></div>
+    <button type="button" class="btn-talk-prism" data-prism-vapi-demo
+            data-label-idle="Talk to Prism" data-label-active="End Call">
+      <span class="talk-mic"><svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/></svg></span>
+      <span class="btn-demo-label">Talk to Prism</span>
+    </button>
+    <div class="eq eq-right" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="demos" id="demos">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Real Examples</div>
+      <h2 class="section-title">An <span style="background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">AI Receptionist</span><br>For Any Business.</h2>
+      <p class="demos-sub"><a href="#demos">Listen to the examples below.</a> The possibilities are endless.</p>
+    </div>
+    <div class="demo-grid reveal reveal-delay-1">
+      <div class="demo-card" data-prism-demo>
+        <div class="demo-media">
+          <video preload="metadata" playsinline controlsList="nodownload" src="https://assets.cdn.filesafe.space/DjnB1uAb54S4vL1rW3sh/media/69f28951032865e20aa4519d.mp4#t=0.5"></video>
+          <div class="demo-play-overlay"><div class="demo-play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+        </div>
+        <div class="demo-meta">
+          <div class="demo-title">Sampling Services</div>
+          <div class="demo-sub">Protocol — pre-screening &amp; intake</div>
+        </div>
+      </div>
+      <div class="demo-card" data-prism-demo>
+        <div class="demo-media">
+          <video preload="metadata" playsinline controlsList="nodownload" src="https://assets.cdn.filesafe.space/DjnB1uAb54S4vL1rW3sh/media/69f28966f50d9ecd2e31933f.mov#t=0.5"></video>
+          <div class="demo-play-overlay"><div class="demo-play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+        </div>
+        <div class="demo-meta">
+          <div class="demo-title">Front Desk Receptionist</div>
+          <div class="demo-sub">Calls answered, callers booked</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="how-it-works" id="how-it-works">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">How it works</div>
+      <h2 class="section-title">Up and running<br>in minutes.</h2>
+      <p class="section-sub">No tech skills required. We handle everything — you just forward your calls.</p>
+    </div>
+    <div class="steps reveal reveal-delay-1">
+      <div class="step"><div class="step-num">01</div><div class="step-icon purple">💳</div><h3>Start your trial</h3><p>Sign up in under 60 seconds. No commitment, no risk. Card captured but not charged for 14 days.</p></div>
+      <div class="step"><div class="step-num">02</div><div class="step-icon teal">📋</div><h3>Tell us about your business</h3><p>Answer a few quick questions. We use your answers to train your AI receptionist on your business.</p></div>
+      <div class="step"><div class="step-num">03</div><div class="step-icon green">📞</div><h3>Get your number</h3><p>We provision a dedicated phone number for your business and set up your AI agent automatically.</p></div>
+      <div class="step"><div class="step-num">04</div><div class="step-icon orange">🚀</div><h3>Forward & go live</h3><p>Forward your business line to your new number. Your AI receptionist starts answering calls immediately.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Features</div>
+      <h2 class="section-title">Everything your<br>front desk does. Better.</h2>
+    </div>
+    <div class="features-grid reveal reveal-delay-1">
+      <div class="feature-card"><span class="feature-icon">🕐</span><h3>24/7 Availability</h3><p>Your AI receptionist never sleeps, never takes lunch, never calls in sick. Every call gets answered, every time.</p></div>
+      <div class="feature-card"><span class="feature-icon">📅</span><h3>Appointment Booking</h3><p>Callers can book, reschedule, or cancel appointments directly during the call. Synced with your calendar.</p></div>
+      <div class="feature-card"><span class="feature-icon">🧠</span><h3>Trained on Your Business</h3><p>Knows your services, pricing, hours, FAQs, and how to handle every type of caller your business receives.</p></div>
+      <div class="feature-card"><span class="feature-icon">📩</span><h3>Call Summaries</h3><p>Get a detailed email summary after every call — who called, what they wanted, and what was scheduled.</p></div>
+      <div class="feature-card"><span class="feature-icon">🔁</span><h3>Instant Setup</h3><p>No lengthy onboarding. Sign up, fill out a short form, forward your number, and you're live within minutes.</p></div>
+      <div class="feature-card"><span class="feature-icon">💬</span><h3>Natural Conversations</h3><p>Sounds like a real person. Handles interruptions, questions, and awkward pauses naturally and professionally.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing" id="pricing">
+  <div class="container">
+    <div class="reveal" style="text-align:center">
+      <div class="section-label">Pricing</div>
+      <h2 class="section-title">One plan. No surprises.</h2>
+      <p class="section-sub" style="margin: 0 auto;">Everything you need to never miss a call again.</p>
+    </div>
+    <div class="pricing-card-wrap reveal reveal-delay-1">
+      <div class="pricing-card">
+        <div class="benjamin-fall" aria-hidden="true">
+          <svg viewBox="0 0 200 90" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="196" height="86" rx="6" fill="#1a3d2e" stroke="#5EEAD4" stroke-width="1" opacity="0.85"/>
+            <circle cx="100" cy="45" r="22" fill="none" stroke="#5EEAD4" stroke-width="1" opacity="0.7"/>
+            <text x="100" y="52" text-anchor="middle" font-family="Syne, serif" font-weight="800" font-size="22" fill="#5EEAD4" opacity="0.9">100</text>
+            <text x="20" y="20" font-family="Syne, serif" font-weight="700" font-size="11" fill="#5EEAD4" opacity="0.7">100</text>
+            <text x="170" y="80" font-family="Syne, serif" font-weight="700" font-size="11" fill="#5EEAD4" opacity="0.7">100</text>
+          </svg>
+        </div>
+        <div class="pricing-badge">✦ Just one Benjamin</div>
+        <div class="pricing-name">AI Receptionist</div>
+        <p class="pricing-desc">A fully trained AI receptionist for your business — live 24/7, answers every call, books appointments automatically.</p>
+        <div class="pricing-price">
+          <span class="price-amount">$100</span>
+          <span class="price-period">/month</span>
+        </div>
+        <div class="price-trial">14-day free trial · just one Benjamin/mo after</div>
+        <div class="pricing-divider"></div>
+        <ul class="pricing-features">
+          <li><span class="check">✓</span> 24/7 AI call answering</li>
+          <li><span class="check">✓</span> Custom trained on your business</li>
+          <li><span class="check">✓</span> Dedicated phone number</li>
+          <li><span class="check">✓</span> Appointment booking & scheduling</li>
+          <li><span class="check">✓</span> After-call email summaries</li>
+          <li><span class="check">✓</span> Setup in under 5 minutes</li>
+          <li><span class="check">✓</span> Cancel anytime, no contracts</li>
+        </ul>
+        <button type="button" class="btn-pricing" data-prism-trial>
+          Start Free Trial
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3.75 9H14.25M14.25 9L9.75 4.5M14.25 9L9.75 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <p class="pricing-note">No charge for 14 days. Cancel before then and pay nothing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="container" style="max-width: 700px;">
+    <div class="reveal" style="text-align:center; margin-bottom: 0;">
+      <div class="section-label">FAQ</div>
+      <h2 class="section-title">Common questions.</h2>
+    </div>
+    <div class="faq-list reveal reveal-delay-1">
+      <div class="faq-item"><button type="button" class="faq-question" data-prism-faq>Do I need to change my business phone number?<span class="faq-arrow">+</span></button><div class="faq-answer">No. You keep your existing number. We give you a dedicated line and you simply forward your current business number to it. Takes about 2 minutes to set up.</div></div>
+      <div class="faq-item"><button type="button" class="faq-question" data-prism-faq>How does the AI know about my business?<span class="faq-arrow">+</span></button><div class="faq-answer">After you sign up, we walk you through a short setup form. Your answers are used to train your AI receptionist on your services, hours, pricing, and how to handle callers specific to your business.</div></div>
+      <div class="faq-item"><button type="button" class="faq-question" data-prism-faq>What happens if a caller asks something the AI doesn't know?<span class="faq-arrow">+</span></button><div class="faq-answer">The AI is trained to handle unknowns gracefully — it can take a message, offer to have someone call back, or route the caller appropriately based on your preferences set during setup.</div></div>
+      <div class="faq-item"><button type="button" class="faq-question" data-prism-faq>Can I cancel anytime?<span class="faq-arrow">+</span></button><div class="faq-answer">Yes. No contracts, no cancellation fees. Cancel anytime and your service stops at the end of your billing period. If you cancel during your 14-day trial, you won't be charged at all.</div></div>
+      <div class="faq-item"><button type="button" class="faq-question" data-prism-faq>How long does setup take?<span class="faq-arrow">+</span></button><div class="faq-answer">Most businesses are live within 5–10 minutes. Sign up, fill out the setup form, and your AI receptionist is provisioned automatically. Then just forward your calls and you're done.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Get started</div>
+      <h2 class="section-title">Your phones are<br>ringing right now.</h2>
+      <p class="section-sub">Every missed call is a missed customer. Start your free trial today — no tech skills needed, up in minutes.</p>
+      <div class="hero-cta-group" style="margin-top: 0;">
+        <button type="button" class="btn-primary" data-prism-trial>
+          Start Free Trial — $0 Today
+          <svg viewBox="0 0 18 18" fill="none" width="18" height="18"><path d="M3.75 9H14.25M14.25 9L9.75 4.5M14.25 9L9.75 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <p class="hero-price-note" style="margin-top: 16px;">14-day free trial · just one Benjamin <span>$100/mo</span> after · Cancel anytime</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="logo" style="display:inline-flex;align-items:center;">
+    <img src="https://assets.cdn.filesafe.space/DjnB1uAb54S4vL1rW3sh/media/696a6c2c65d73d18c4ff9c16.png" alt="Prism Business Solutions" style="height:72px;width:auto;display:block;">
+  </div>
+  <div class="footer-links">
+    <a href="/privacy">Privacy</a>
+    <a href="/terms">Terms</a>
+    <a href="mailto:hello@prism-business.com">Contact</a>
+  </div>
+  <p class="footer-copy">© 2026 Prism Business Solutions LLC</p>
+</footer>
+
+</div>
+
+<div class="vapi-call-panel" id="vapiCallPanel" role="dialog" aria-live="polite">
+  <div class="vapi-call-status"><span class="vapi-dot"></span><span class="vapi-call-status-text" id="vapiStatusText">Connecting…</span></div>
+  <div class="vapi-call-name">Prism AI Receptionist</div>
+  <div class="vapi-call-sub">Live demo call · in your browser</div>
+  <div class="vapi-wave" id="vapiWave">
+    <div class="vapi-wave-bar"></div><div class="vapi-wave-bar"></div><div class="vapi-wave-bar"></div>
+    <div class="vapi-wave-bar"></div><div class="vapi-wave-bar"></div><div class="vapi-wave-bar"></div>
+    <div class="vapi-wave-bar"></div><div class="vapi-wave-bar"></div><div class="vapi-wave-bar"></div>
+    <div class="vapi-wave-bar"></div><div class="vapi-wave-bar"></div><div class="vapi-wave-bar"></div>
+  </div>
+  <div class="vapi-actions">
+    <button type="button" class="vapi-btn vapi-mute" id="vapiMuteBtn">🎙️ Mute</button>
+    <button type="button" class="vapi-btn vapi-end" id="vapiEndBtn">End Call</button>
+  </div>
+</div>
+
+<script type="module">
+  // ─────────────────────────────────────────────────────────────
+  // VAPI WEB DEMO
+  // Demo assistant "Prism Web Demo" is already created in your Vapi org.
+  // Only thing you need to do: grab the PUBLIC API key from
+  // Vapi dashboard → Settings → API Keys → Public Key (copy that string)
+  // and paste it below. This key is safe to expose in client-side code.
+  // (The private key is rejected by Vapi's web-call endpoint by design.)
+  // ─────────────────────────────────────────────────────────────
+  const VAPI_PUBLIC_KEY   = 'b9184a62-ef72-4a9a-aa47-e2be93e1680f';
+  const VAPI_ASSISTANT_ID = '78a04263-48fc-471f-b071-177760322b28';
+
+  const buttons  = Array.from(document.querySelectorAll('[data-prism-vapi-demo]'));
+  const panel    = document.getElementById('vapiCallPanel');
+  const statusTxt = document.getElementById('vapiStatusText');
+  const endBtn   = document.getElementById('vapiEndBtn');
+  const muteBtn  = document.getElementById('vapiMuteBtn');
+  const waveBars = Array.from(document.querySelectorAll('#vapiWave .vapi-wave-bar'));
+
+  let vapi   = null;
+  let inCall = false;
+  let muted  = false;
+
+  function setBtnLabel(btn, text) {
+    const label = btn.querySelector('.btn-demo-label');
+    if (label) label.textContent = text;
+  }
+  function openPanel()  { panel.classList.add('is-open'); }
+  function closePanel() { panel.classList.remove('is-open'); }
+  function setActive(active) {
+    buttons.forEach(b => {
+      b.classList.toggle('is-active', active);
+      setBtnLabel(b, active ? (b.dataset.labelActive || 'End Call') : (b.dataset.labelIdle || 'Talk to Prism'));
+    });
+  }
+  function setConnecting() {
+    buttons.forEach(b => { b.disabled = true; setBtnLabel(b, 'Connecting…'); });
+  }
+  function setIdle() {
+    buttons.forEach(b => { b.disabled = false; setBtnLabel(b, b.dataset.labelIdle || 'Talk to Prism'); });
+  }
+
+  function renderVolume(v) {
+    waveBars.forEach((bar, i) => {
+      const peak = Math.max(0.1, v + Math.sin(Date.now()/120 + i) * 0.25);
+      const h = Math.min(28, Math.max(4, peak * 28));
+      bar.style.height = h + 'px';
+      bar.style.opacity = String(0.4 + Math.min(0.6, peak * 0.8));
+    });
+  }
+
+  async function loadVapi() {
+    if (vapi) return vapi;
+    if (VAPI_PUBLIC_KEY.startsWith('REPLACE_') || VAPI_ASSISTANT_ID.startsWith('REPLACE_')) {
+      throw new Error('Demo not configured yet — public key + assistant ID still need to be filled in.');
+    }
+    const mod = await import('https://esm.sh/@vapi-ai/web@2.3.6');
+    const Vapi = mod.default || mod.Vapi;
+    vapi = new Vapi(VAPI_PUBLIC_KEY);
+    vapi.on('call-start', () => { inCall = true; setActive(true); openPanel(); statusTxt.textContent = 'Live'; });
+    vapi.on('call-end',   () => { inCall = false; muted = false; setActive(false); closePanel(); muteBtn.classList.remove('is-muted'); muteBtn.textContent = '🎙️ Mute'; });
+    vapi.on('volume-level', renderVolume);
+    vapi.on('error', (e) => {
+      console.error('[Vapi]', e);
+      statusTxt.textContent = 'Connection error';
+      setTimeout(() => { try { vapi.stop(); } catch(_){} closePanel(); setActive(false); inCall = false; }, 1500);
+    });
+    return vapi;
+  }
+
+  async function startCall() {
+    setConnecting();
+    statusTxt.textContent = 'Connecting…';
+    openPanel();
+    try {
+      const v = await loadVapi();
+      await v.start(VAPI_ASSISTANT_ID);
+    } catch (err) {
+      console.error(err);
+      statusTxt.textContent = (err && err.message) ? err.message.slice(0, 80) : 'Could not start demo';
+      setTimeout(() => { closePanel(); setActive(false); setIdle(); }, 2500);
+      return;
+    }
+    buttons.forEach(b => { b.disabled = false; });
+    if (!inCall) setIdle();
+  }
+
+  function endCall() { if (vapi) { try { vapi.stop(); } catch(_){} } }
+
+  buttons.forEach(b => b.addEventListener('click', () => { if (inCall) endCall(); else startCall(); }));
+  if (endBtn) endBtn.addEventListener('click', endCall);
+  if (muteBtn) muteBtn.addEventListener('click', () => {
+    if (!vapi || !inCall) return;
+    muted = !muted;
+    try { vapi.setMuted(muted); } catch(_) {}
+    muteBtn.classList.toggle('is-muted', muted);
+    muteBtn.textContent = muted ? '🔇 Muted' : '🎙️ Mute';
+  });
+</script>
+
+<script>
+(function() {
+  // Stripe Payment Link — direct redirect, no backend needed.
+  var PAYMENT_LINK_URL = 'https://buy.stripe.com/00w00k1rY0B8adUg7K08g03';
+
+  // ─── Falling Benjamins ───
+  (function rain() {
+    var host = document.getElementById('benjaminRain');
+    if (!host) return;
+    var COUNT = window.innerWidth < 720 ? 6 : 12;
+    var BILL_SVG =
+      '<svg viewBox="0 0 200 90" xmlns="http://www.w3.org/2000/svg">' +
+        '<rect x="2" y="2" width="196" height="86" rx="6" fill="#1a3d2e" stroke="#5EEAD4" stroke-width="1" opacity="0.85"/>' +
+        '<circle cx="100" cy="45" r="22" fill="none" stroke="#5EEAD4" stroke-width="1" opacity="0.7"/>' +
+        '<text x="100" y="52" text-anchor="middle" font-family="Syne, serif" font-weight="800" font-size="22" fill="#5EEAD4" opacity="0.9">100</text>' +
+        '<text x="20" y="20" font-family="Syne, serif" font-weight="700" font-size="11" fill="#5EEAD4" opacity="0.7">100</text>' +
+        '<text x="170" y="80" font-family="Syne, serif" font-weight="700" font-size="11" fill="#5EEAD4" opacity="0.7">100</text>' +
+      '</svg>';
+    function rand(min, max) { return Math.random() * (max - min) + min; }
+    for (var i = 0; i < COUNT; i++) {
+      var bill = document.createElement('div');
+      bill.className = 'bill';
+      var width = rand(56, 110);
+      var startRot = rand(-20, 20);
+      var endRot   = startRot + rand(20, 60) * (Math.random() < 0.5 ? -1 : 1);
+      var dur      = rand(7, 14);
+      var delay    = rand(-12, 0);
+      var leftPct  = rand(0, 100);
+      var drift    = rand(-40, 40);
+      var driftEnd = drift + rand(-60, 60);
+      var peak     = rand(0.14, 0.28);
+      bill.style.left = leftPct + '%';
+      bill.style.width = width + 'px';
+      bill.style.animationDuration = dur + 's';
+      bill.style.animationDelay = delay + 's';
+      bill.style.setProperty('--r0', startRot + 'deg');
+      bill.style.setProperty('--r1', endRot + 'deg');
+      bill.style.setProperty('--drift', drift + 'px');
+      bill.style.setProperty('--drift-end', driftEnd + 'px');
+      bill.style.setProperty('--peak', peak.toString());
+      bill.innerHTML = BILL_SVG;
+      host.appendChild(bill);
+    }
+  })();
+
+  // ─── Hero equalizer bars (around TALK TO PRISM) ───
+  (function equalizers() {
+    var COLORS = ['#7B6EF6', '#5EEAD4', '#f0f0f0'];
+    var BARS_PER_SIDE = window.innerWidth < 720 ? 8 : 14;
+    function fill(el) {
+      if (!el) return;
+      for (var i = 0; i < BARS_PER_SIDE; i++) {
+        var bar = document.createElement('span');
+        bar.className = 'eq-bar';
+        var color = COLORS[Math.floor(Math.random() * COLORS.length)];
+        var min = 6 + Math.random() * 8;
+        var max = 24 + Math.random() * 70;
+        var dur = 0.7 + Math.random() * 0.9;
+        var delay = Math.random() * 1.2;
+        bar.style.setProperty('--bar-color', color);
+        bar.style.setProperty('--eq-min', min + 'px');
+        bar.style.setProperty('--eq-max', max + 'px');
+        bar.style.setProperty('--eq-dur', dur + 's');
+        bar.style.setProperty('--eq-delay', delay + 's');
+        el.appendChild(bar);
+      }
+    }
+    fill(document.querySelector('#prismTalkHero .eq-left'));
+    fill(document.querySelector('#prismTalkHero .eq-right'));
+  })();
+
+  // Nav scroll state
+  window.addEventListener('scroll', function() {
+    var nav = document.getElementById('navbar');
+    if (nav) nav.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Reveal on scroll
+  if ('IntersectionObserver' in window) {
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(function(el) { observer.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el) { el.classList.add('visible'); });
+  }
+
+  // FAQ toggle
+  document.querySelectorAll('[data-prism-faq]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var item = btn.closest('.faq-item');
+      var isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(function(i) { i.classList.remove('open'); });
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+
+  // Smooth scroll for anchors
+  document.querySelectorAll('a[href^="#"]').forEach(function(a) {
+    a.addEventListener('click', function(e) {
+      var href = a.getAttribute('href');
+      if (!href || href === '#') return;
+      var target = document.querySelector(href);
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // Demo videos — click card to play, show controls; pause others
+  var demoVideos = Array.prototype.slice.call(document.querySelectorAll('[data-prism-demo] video'));
+  document.querySelectorAll('[data-prism-demo]').forEach(function(card) {
+    var vid = card.querySelector('video');
+    if (!vid) return;
+    card.addEventListener('click', function() {
+      demoVideos.forEach(function(v) {
+        if (v !== vid) {
+          v.pause();
+          v.removeAttribute('controls');
+          var c = v.closest('[data-prism-demo]');
+          if (c) c.classList.remove('is-playing');
+        }
+      });
+      vid.setAttribute('controls', 'controls');
+      card.classList.add('is-playing');
+      var p = vid.play();
+      if (p && p.catch) p.catch(function() {});
+    });
+    vid.addEventListener('ended', function() { card.classList.remove('is-playing'); });
+    vid.addEventListener('pause', function() {
+      if (!vid.ended && vid.currentTime > 0) return;
+      card.classList.remove('is-playing');
+    });
+  });
+
+  // Start Trial — redirect to Stripe Payment Link
+  function startTrial(btn) {
+    if (btn) { btn.disabled = true; btn.textContent = 'Redirecting…'; }
+    window.location.href = PAYMENT_LINK_URL;
+  }
+
+  document.querySelectorAll('[data-prism-trial]').forEach(function(btn) {
+    btn.addEventListener('click', function(e) { e.preventDefault(); startTrial(btn); });
+  });
+})();
+</script>
+</body>
+</html>

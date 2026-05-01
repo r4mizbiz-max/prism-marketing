@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>You're In — Prism Business Solutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root { --accent: #7B6EF6; --accent2: #5EEAD4; }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #080808 !important; height: 100%; }
+  body {
+    background: #080808 !important; color: #f0f0f0 !important;
+    font-family: 'DM Sans', sans-serif; min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 24px; position: relative; overflow: hidden;
+  }
+
+  .bg-orb1 { position: fixed; width: 500px; height: 500px; background: radial-gradient(circle, rgba(123,110,246,0.08) 0%, transparent 70%); top: -100px; left: 50%; transform: translateX(-50%); pointer-events: none; }
+  .bg-orb2 { position: fixed; width: 300px; height: 300px; background: radial-gradient(circle, rgba(94,234,212,0.06) 0%, transparent 70%); bottom: 0; right: 10%; pointer-events: none; }
+  .bg-grid { position: fixed; inset: 0; background-image: linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px); background-size: 60px 60px; mask-image: radial-gradient(ellipse at center, black 20%, transparent 75%); pointer-events: none; }
+
+  .card {
+    background: #111111 !important; border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 24px; padding: 56px 48px; max-width: 520px; width: 100%;
+    text-align: center; position: relative; z-index: 1;
+    box-shadow: 0 40px 100px rgba(0,0,0,0.6); animation: fadeUp 0.8s 0.1s both;
+  }
+  .card::before { content: ''; position: absolute; top: -1px; left: 40px; right: 40px; height: 2px; background: linear-gradient(90deg, transparent, var(--accent), var(--accent2), transparent); border-radius: 2px; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+
+  .success-icon { width: 72px; height: 72px; background: rgba(94,234,212,0.1); border: 1px solid rgba(94,234,212,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 28px; animation: pop 0.5s 0.4s both cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+  @keyframes pop { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .success-icon svg { width: 32px; height: 32px; }
+
+  .badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(123,110,246,0.1); border: 1px solid rgba(123,110,246,0.2); color: var(--accent); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 5px 12px; border-radius: 100px; margin-bottom: 20px; }
+  .badge-dot { width: 6px; height: 6px; background: var(--accent2); border-radius: 50%; animation: blink 2s infinite; }
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+
+  h1 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 36px; letter-spacing: -0.025em; line-height: 1.1; margin-bottom: 16px; color: #f0f0f0; }
+  h1 span { background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+  .subtitle { font-size: 16px; color: #999; line-height: 1.65; margin-bottom: 36px; font-weight: 300; }
+  .subtitle strong { color: #f0f0f0; font-weight: 500; }
+
+  .email-preview { background: #0d0d0d !important; border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 20px; margin-bottom: 32px; text-align: left; }
+  .email-header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+  .email-avatar { width: 32px; height: 32px; background: linear-gradient(135deg, var(--accent), var(--accent2)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: white; flex-shrink: 0; }
+  .email-from { font-size: 13px; color: #f0f0f0; font-weight: 500; }
+  .email-address { font-size: 11px; color: #666; }
+  .email-subject { font-size: 13px; color: #f0f0f0; margin-bottom: 8px; font-weight: 500; }
+  .email-body { font-size: 12px; color: #777; line-height: 1.6; }
+  .email-link { display: inline-block; margin-top: 10px; font-size: 12px; color: var(--accent); text-decoration: none; background: rgba(123,110,246,0.08); padding: 6px 12px; border-radius: 6px; border: 1px solid rgba(123,110,246,0.15); }
+
+  .next-steps { display: flex; flex-direction: column; gap: 10px; margin-bottom: 32px; }
+  .next-step { display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: #0d0d0d !important; border: 1px solid rgba(255,255,255,0.05); border-radius: 10px; text-align: left; opacity: 0; animation: fadeUp 0.5s forwards; }
+  .next-step:nth-child(1) { animation-delay: 0.6s; }
+  .next-step:nth-child(2) { animation-delay: 0.75s; }
+  .next-step:nth-child(3) { animation-delay: 0.9s; }
+  .step-num-badge { width: 24px; height: 24px; background: rgba(123,110,246,0.12); border: 1px solid rgba(123,110,246,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: var(--accent); flex-shrink: 0; }
+  .step-text { font-size: 13px; color: #bbb; line-height: 1.4; }
+  .step-text strong { color: #f0f0f0; font-weight: 500; }
+
+  .spam-note { font-size: 12px; color: #555; line-height: 1.6; }
+  .spam-note a { color: var(--accent); text-decoration: none; }
+
+  /* PRIMARY CTA */
+  .setup-cta {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    width: 100%; padding: 18px 28px; margin-bottom: 28px;
+    background: linear-gradient(135deg, var(--accent), #6B5EE6);
+    color: #fff !important; text-decoration: none;
+    font-family: 'DM Sans', sans-serif; font-size: 16px; font-weight: 500;
+    border: none; border-radius: 14px; cursor: pointer;
+    box-shadow: 0 12px 32px rgba(123,110,246,0.25);
+    transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+  }
+  .setup-cta:hover:not(.is-loading):not(.is-fallback) {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 40px rgba(123,110,246,0.35);
+  }
+  .setup-cta.is-loading { background: #161616; cursor: default; opacity: 0.85; box-shadow: none; }
+  .setup-cta.is-loading .cta-arrow { display: none; }
+  .setup-cta.is-fallback { background: #161616; cursor: default; opacity: 0.85; box-shadow: none; }
+  .setup-cta.is-fallback .cta-arrow { display: none; }
+  .setup-cta.is-fallback .cta-spinner { display: none; }
+  .setup-cta .cta-arrow { width: 18px; height: 18px; transition: transform 0.2s; }
+  .setup-cta:hover .cta-arrow { transform: translateX(3px); }
+  .cta-spinner {
+    width: 16px; height: 16px;
+    border: 2px solid rgba(255,255,255,0.15);
+    border-top-color: rgba(255,255,255,0.7);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    display: inline-block;
+  }
+  .setup-cta:not(.is-loading) .cta-spinner { display: none; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .logo { position: fixed; top: 24px; left: 48px; display: flex; align-items: center; gap: 10px; font-family: 'Syne', sans-serif; font-weight: 800; font-size: 16px; color: #f0f0f0; text-decoration: none; z-index: 10; }
+  .logo-icon { width: 26px; height: 26px; background: linear-gradient(135deg, var(--accent), var(--accent2)); border-radius: 6px; display: flex; align-items: center; justify-content: center; }
+  .logo-icon svg { width: 14px; height: 14px; }
+</style>
+</head>
+<body style="background:#080808!important;">
+
+<div class="bg-orb1"></div>
+<div class="bg-orb2"></div>
+<div class="bg-grid"></div>
+
+<a href="/" class="logo" style="display:inline-flex;align-items:center;text-decoration:none;">
+  <img src="https://assets.cdn.filesafe.space/DjnB1uAb54S4vL1rW3sh/media/696a6c2c65d73d18c4ff9c16.png" alt="Prism Business Solutions" style="height:60px;width:auto;display:block;">
+</a>
+
+<div class="card">
+  <div class="success-icon">
+    <svg viewBox="0 0 32 32" fill="none">
+      <path d="M6 16L12.5 22.5L26 9" stroke="#5EEAD4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+
+  <div class="badge"><span class="badge-dot"></span> Trial Started</div>
+
+  <h1>You're <span>in.</span></h1>
+  <p class="subtitle">
+    Your AI receptionist is being set up right now.<br>
+    Click below to finish configuring — or check the email we sent to <strong id="customerEmail">your inbox</strong>.
+  </p>
+
+  <a id="setupCta" href="#" class="setup-cta is-loading" rel="noopener">
+    <span class="cta-spinner"></span>
+    <span class="cta-text">Setting up your account…</span>
+    <svg class="cta-arrow" viewBox="0 0 18 18" fill="none"><path d="M3.75 9H14.25M14.25 9L9.75 4.5M14.25 9L9.75 13.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+
+  <div class="email-preview">
+    <div class="email-header">
+      <div class="email-avatar">P</div>
+      <div>
+        <div class="email-from">Prism Business Solutions</div>
+        <div class="email-address">hello@prism-business.com</div>
+      </div>
+    </div>
+    <div class="email-subject">⚡ Set up your AI receptionist</div>
+    <div class="email-body">
+      Your trial is active. Click the link below to tell us about your business and we'll have your AI receptionist live within minutes.
+      <br>
+      <a href="#" class="email-link">Complete my setup →</a>
+    </div>
+  </div>
+
+  <div class="next-steps">
+    <div class="next-step">
+      <div class="step-num-badge">1</div>
+      <div class="step-text"><strong>Click the link in your email</strong> to open your personalized setup form</div>
+    </div>
+    <div class="next-step">
+      <div class="step-num-badge">2</div>
+      <div class="step-text"><strong>Answer a few quick questions</strong> about your business — takes under 3 minutes</div>
+    </div>
+    <div class="next-step">
+      <div class="step-num-badge">3</div>
+      <div class="step-text"><strong>Get your dedicated number</strong> and forward your business line — you're live</div>
+    </div>
+  </div>
+
+  <p class="spam-note">
+    Didn't get the email within a minute? Check your spam folder or <a href="mailto:hello@prism-business.com">contact us</a> and we'll sort it out.
+  </p>
+</div>
+
+<script>
+(function() {
+  var GET_URL = 'https://fsajjhlvlmyqxuvfeyvl.supabase.co/functions/v1/get-onboarding-url';
+  var POLL_INTERVAL_MS = 2000;
+  var MAX_ATTEMPTS = 20; // ~40s
+
+  var cta = document.getElementById('setupCta');
+  var ctaText = cta ? cta.querySelector('.cta-text') : null;
+  var emailEl = document.getElementById('customerEmail');
+
+  var params = new URLSearchParams(window.location.search);
+  var sessionId = params.get('session_id');
+
+  // If we don't have a session_id, just show the email fallback CTA.
+  if (!sessionId) {
+    showFallback("Check your email for the setup link");
+    return;
+  }
+
+  function showReady(url, email) {
+    if (email && emailEl) emailEl.textContent = email;
+    if (!cta) return;
+    cta.classList.remove('is-loading', 'is-fallback');
+    cta.setAttribute('href', url);
+    if (ctaText) ctaText.textContent = 'Complete my setup';
+  }
+
+  function showCompleted() {
+    if (!cta) return;
+    cta.classList.remove('is-loading');
+    cta.classList.add('is-fallback');
+    cta.setAttribute('href', '#');
+    cta.addEventListener('click', function(e) { e.preventDefault(); });
+    if (ctaText) ctaText.textContent = 'Setup already completed ✓';
+  }
+
+  function showFallback(message) {
+    if (!cta) return;
+    cta.classList.remove('is-loading');
+    cta.classList.add('is-fallback');
+    cta.setAttribute('href', '#');
+    cta.addEventListener('click', function(e) { e.preventDefault(); });
+    if (ctaText) ctaText.textContent = message;
+  }
+
+  var attempts = 0;
+  function poll() {
+    attempts++;
+    fetch(GET_URL + '?session_id=' + encodeURIComponent(sessionId), { method: 'GET' })
+      .then(function(r) { return r.json().then(function(j) { return { status: r.status, body: j }; }); })
+      .then(function(res) {
+        if (res.body && res.body.ready === true) {
+          if (res.body.completed) { showCompleted(); return; }
+          if (res.body.url) { showReady(res.body.url, res.body.email); return; }
+        }
+        if (attempts < MAX_ATTEMPTS) {
+          setTimeout(poll, POLL_INTERVAL_MS);
+        } else {
+          showFallback("Check your email for the setup link");
+        }
+      })
+      .catch(function() {
+        if (attempts < MAX_ATTEMPTS) {
+          setTimeout(poll, POLL_INTERVAL_MS);
+        } else {
+          showFallback("Check your email for the setup link");
+        }
+      });
+  }
+
+  poll();
+})();
+</script>
+</body>
+</html>
